@@ -1,0 +1,9 @@
+@mixin page-width($max-width) {
+  width: min(calc(100% - 2rem), $max-width);
+  margin-inline: auto;
+}
+
+@mixin focus-ring {
+  outline: 3px solid #1f5c52;
+  outline-offset: 2px;
+}

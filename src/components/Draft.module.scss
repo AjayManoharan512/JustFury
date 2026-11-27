@@ -1,0 +1,54 @@
+@use '../styles/variables' as *;
+
+.page { width: min(100%, 1088px); margin: 0 auto; padding: 20px; }
+.back { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: $primary; font-weight: 600; text-decoration: none; }
+.back span { font-size: 28px; line-height: 1; }
+.progressLabel { display: grid; gap: 8px; margin-top: 16px; font-size: 14px; font-weight: 700; }
+.progressTrack { height: 8px; overflow: hidden; border-radius: 999px; background: $disabled-button-bg; }
+.progressTrack span { width: 100%; height: 100%; display: block; border-radius: inherit; background: $primary; }
+.page h1 { margin: 24px 0 4px; font-size: 28px; font-weight: 700; line-height: 1.2; }
+.subtitle { margin: 0 0 24px; color: $muted-text; font-size: 14px; }
+.columns { display: grid; gap: 24px; }
+.fields { display: grid; gap: 10px; }
+.fields label { margin-top: 4px; font-size: 16px; font-weight: 600; }
+
+.fields input {
+  width: 100%;
+  height: 52px;
+  padding: 0 14px;
+  border: 2px solid $input-border;
+  border-radius: 12px;
+  background: $white;
+  color: $text;
+  font-size: 18px;
+}
+
+.fields input::placeholder { color: $muted-text; opacity: 1; }
+.fields textarea { width: 100%; min-height: 250px; padding: 12px 14px; border: 2px solid $input-border; border-radius: 12px; background: $white; color: $text; font-size: 16px; line-height: 1.6; resize: vertical; }
+.previewColumn { display: grid; gap: 14px; }
+.preview { padding: 16px; border: 1.5px solid $card-border; border-radius: 16px; background: $white; }
+.preview > strong { font-size: 14px; font-weight: 700; letter-spacing: 0.04em; }
+.preview h2 { margin: 10px 0 0; font-size: 19px; }
+.preview p { margin: 12px 0 0; font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
+.preview mark { padding: 0 5px; border-radius: 5px; background: $placeholder-highlight; color: $text; }
+
+.missing { margin: 0; padding: 12px 14px; border-radius: 12px; background: $warning-bg; font-size: 15px; font-weight: 600; }
+.actions { display: grid; gap: 10px; }
+.actions button { width: 100%; min-height: 56px; padding: 0 20px; border-radius: 14px; font-size: 18px; font-weight: 700; cursor: pointer; }
+.download { border: 2px solid $primary; background: $primary; color: $white; }
+.copy { border: 2px solid $primary; background: $white; color: $primary; }
+.status { margin: 0; color: $muted-text; font-size: 14px; }
+.lawyerNote { margin: 0; color: $muted-text; font-size: 14px; text-align: center; }
+
+@media (min-width: 768px) {
+  .page { width: min(100%, 1088px); padding: 24px; }
+  .page h1 { margin-top: 24px; font-size: 36px; }
+  .subtitle { margin-bottom: 28px; font-size: 15px; }
+  .columns { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .fields label { font-size: 17px; }
+  .preview { padding: 24px; }
+  .preview p { font-size: 17px; }
+  .actions { display: flex; flex-direction: row-reverse; justify-content: flex-start; gap: 12px; }
+  .actions button { width: auto; padding: 0 24px; }
+  .lawyerNote { font-size: 15px; text-align: right; }
+}

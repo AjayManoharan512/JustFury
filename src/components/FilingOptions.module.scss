@@ -1,0 +1,15 @@
+@use '../styles/variables' as *;
+
+.card { padding: 16px; border: 1.5px solid $card-border; border-radius: 16px; background: $white; }
+.card h2 { margin: 0; font-size: 20px; }
+.card > p { margin: 8px 0 0; }
+.filingOption { padding: 14px 0; }
+.filingOption + .filingOption { border-top: 1px solid $divider; }
+.filingOption h3 { margin: 0; font-size: 17px; }
+.filingOption p { margin: 8px 0; color: $muted-text; }
+.guideLink { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; margin-top: 10px; padding: 0 16px; border: 2px solid $primary; border-radius: 12px; background: $white; color: $primary; font-size: 16px; font-weight: 700; text-decoration: none; }
+
+@media (min-width: 768px) {
+  .card { padding: 20px; }
+  .filingOption { padding: 18px 0; }
+}

@@ -1,0 +1,20 @@
+@use '../styles/variables' as *;
+
+.page { width: min(calc(100% - 40px), 720px); margin: 0 auto; padding: 24px 0 100px; }
+.page > * + * { margin-top: 16px; }
+.back { min-height: 48px; display: inline-flex; align-items: center; color: $primary; font-weight: 700; text-decoration: none; }
+.page h1 { margin-bottom: 8px; font-size: clamp(1.8rem, 6vw, 2.3rem); line-height: 1.15; }
+.page h2 { margin: 0; font-size: 1.2rem; line-height: 1.35; }
+.card { padding: 18px; border: 1px solid $card-border; border-radius: 16px; background: $white; }
+.card p { color: $muted-text; line-height: 1.55; }
+.card a { min-height: 48px; display: inline-flex; align-items: center; color: $primary; font-weight: 700; }
+.notice { padding: 14px; border-radius: 12px; background: $primary-tint; font-weight: 600; }
+.copyField { display: grid; gap: 8px; margin-top: 14px; }
+.copyField label { font-weight: 700; }
+.copyField textarea { width: 100%; padding: 12px; border: 1px solid $input-border; border-radius: 10px; background: $white; color: $text; }
+.copyField button { min-height: 48px; justify-self: start; padding: 0 18px; border: 0; border-radius: 10px; background: $primary; color: $white; font-weight: 700; cursor: pointer; }
+
+@media (min-width: 768px) {
+  .page { width: min(calc(100% - 48px), 720px); padding-top: 32px; }
+  .card { padding: 22px; }
+}

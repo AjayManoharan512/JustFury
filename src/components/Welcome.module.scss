@@ -1,0 +1,50 @@
+@use '../styles/variables' as *;
+
+.page {
+  width: min(100%, 928px);
+  margin: 0 auto;
+  padding: 32px 20px 24px;
+}
+
+.intro { margin-bottom: 28px; }
+.intro h1 { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.2; }
+.assurance { margin: 14px 0 0; color: $primary; font-weight: 600; }
+.speakArea { margin: 0 0 28px; }
+
+.page h2 { margin: 0 0 14px; font-size: 18px; font-weight: 700; }
+.topics { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+.topic {
+  min-height: 76px;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1.5px solid $card-border;
+  border-radius: 16px;
+  background: $white;
+  color: $text;
+  text-align: left;
+  cursor: pointer;
+}
+
+.topicText { font-size: 17px; font-weight: 600; line-height: 1.35; }
+.iconTile { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: $primary-tint; }
+.iconTile svg { width: 24px; height: 24px; fill: none; stroke: $primary; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chevron { width: 20px; height: 20px; fill: none; stroke: $primary; stroke-width: 2; }
+.note { margin: 28px 0 0; color: $muted-text; font-size: 14px; text-align: center; }
+
+@media (min-width: 768px) {
+  .page { padding: 56px 24px 32px; }
+  .intro { margin: 0 auto 28px; text-align: center; }
+  .intro h1 { max-width: 760px; margin: 0 auto; font-size: 44px; }
+  .speakArea { width: 320px; margin: 0 auto 32px; }
+  .page h2 { margin-bottom: 16px; text-align: center; }
+  .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .topic { min-height: 88px; grid-template-columns: 48px minmax(0, 1fr); }
+  .topicText { font-size: 18px; }
+  .iconTile { width: 48px; height: 48px; }
+  .chevron { display: none; }
+  .note { margin-top: 32px; font-size: 15px; }
+}

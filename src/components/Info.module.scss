@@ -1,0 +1,80 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.page {
+  @include page-width(650px);
+}
+
+.eyebrow {
+  margin: 0;
+  color: $forest;
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-top: 1.5rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid $forest;
+  border-radius: 50%;
+  color: $forest;
+  font-size: 1.6rem;
+}
+
+.page h1 {
+  margin: 1rem 0 0.6rem;
+  font-size: clamp(2rem, 6vw, 2.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+.message {
+  color: $muted;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.page aside {
+  margin: 1.3rem 0;
+  padding: 1rem;
+  border: 1px solid $line;
+  border-radius: 0.8rem;
+  background: $surface;
+}
+
+.page aside p {
+  margin: 0.4rem 0 0;
+  color: $muted;
+  line-height: 1.55;
+}
+
+.page aside a { color: $forest-dark; font-weight: 700; }
+
+.disclaimer {
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.2rem;
+  border: 1px solid #d8e2d7;
+  border-radius: 0.7rem;
+  background: $sage-soft;
+  font-size: 0.85rem;
+}
+
+.disclaimer span {
+  color: $muted;
+  font-size: 0.75rem;
+}
+
+.page > a {
+  display: inline-block;
+  margin-top: 1rem;
+  color: $forest-dark;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}

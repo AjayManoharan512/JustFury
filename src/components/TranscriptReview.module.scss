@@ -1,0 +1,20 @@
+@use '../styles/variables' as *;
+
+.page { width: min(calc(100% - 40px), 720px); min-height: calc(100dvh - 76px); display: flex; flex-direction: column; gap: 16px; margin: 0 auto; padding: 20px 0 24px; }
+.back { min-height: 48px; display: flex; align-items: center; gap: 8px; border: 0; background: none; color: $primary; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
+.back span { font-size: 28px; line-height: 1; }
+.page h1 { margin: 8px 0 0; font-size: 28px; line-height: 1.2; }
+.help { margin: 0; color: $muted-text; }
+.form { display: flex; flex-direction: column; gap: 16px; }
+.form label { font-size: 18px; font-weight: 700; }
+.form textarea { width: 100%; min-height: 220px; padding: 14px; border: 2px solid $input-border; border-radius: 14px; background: $white; color: $text; font-size: 18px; line-height: 1.6; resize: vertical; }
+.continue { min-height: 56px; border: 0; border-radius: 14px; background: $primary; color: $white; font-size: 18px; font-weight: 700; cursor: pointer; }
+.continue:disabled { background: $disabled-button-bg; color: $disabled-button-text; cursor: not-allowed; }
+.notSent { margin: 0; color: $muted-text; font-size: 14px; text-align: center; }
+
+@media (min-width: 768px) {
+  .page { padding-top: 32px; }
+  .page h1 { font-size: 44px; }
+  .form label { font-size: 20px; }
+  .notSent { font-size: 15px; }
+}

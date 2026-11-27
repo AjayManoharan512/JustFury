@@ -1,0 +1,47 @@
+[
+  {
+    "id": "112",
+    "number": "112",
+    "label_en": "Integrated emergency number",
+    "label_ta": "TODO-TA Integrated emergency number",
+    "when_en": "For urgent police, fire or ambulance help.",
+    "source_url": "https://india.gov.in/directory/helpline",
+    "last_verified": "2026-11-26"
+  },
+  {
+    "id": "181",
+    "number": "181",
+    "label_en": "Women helpline",
+    "label_ta": "TODO-TA Women helpline",
+    "when_en": "For women seeking help or support.",
+    "source_url": "https://www.ncw.gov.in/other-useful-helplines",
+    "last_verified": "2026-11-26"
+  },
+  {
+    "id": "1098",
+    "number": "1098",
+    "label_en": "Childline",
+    "label_ta": "TODO-TA Childline",
+    "when_en": "For a child who needs help or protection.",
+    "source_url": "https://www.ncw.gov.in/other-useful-helplines",
+    "last_verified": "2026-11-26"
+  },
+  {
+    "id": "1930",
+    "number": "1930",
+    "label_en": "Cyber Crime Helpline",
+    "label_ta": "TODO-TA Cyber Crime Helpline",
+    "when_en": "For reporting cyber crime.",
+    "source_url": "https://www.ncw.gov.in/other-useful-helplines",
+    "last_verified": "2026-11-26"
+  },
+  {
+    "id": "15100",
+    "number": "15100",
+    "label_en": "Free legal aid helpline",
+    "label_ta": "TODO-TA Free legal aid helpline",
+    "when_en": "For information about free legal aid and advice.",
+    "source_url": "https://nalsa.gov.in/promoting-inclusive-legal-system/",
+    "last_verified": "2026-11-26"
+  }
+]

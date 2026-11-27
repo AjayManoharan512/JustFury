@@ -1,0 +1,25 @@
+@use '../styles/variables' as *;
+
+.button {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.primary { border: 0; background: $primary; color: $white; }
+.outline { border: 2px solid $primary; background: $white; color: $primary; }
+.unavailable { margin: 8px 0 0; color: $muted-text; font-size: 14px; text-align: center; }
+
+@media (min-width: 768px) {
+  .button { font-size: 18px; }
+  .unavailable { font-size: 15px; }
+}

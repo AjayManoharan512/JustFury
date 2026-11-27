@@ -1,0 +1,37 @@
+$background: #f6f4ef;
+$text: #1f2a28;
+$muted-text: #55625f;
+$primary: #1f5c52;
+$primary-tint: #e3eeea;
+$card-border: #d5dad6;
+$divider: #e3e7e4;
+$language-switch-border: #c9cfcb;
+$input-border: #8fa39c;
+$small-icon: #6b7774;
+$disabled-button-bg: #dde2de;
+$disabled-button-text: #3e4a47;
+$placeholder-highlight: #ffe08a;
+$warning-bg: #fff4d1;
+$white: #ffffff;
+$emergency-red: #b3261e;
+$safety-red: $emergency-red;
+$safety-red-bg: #fff0ed;
+
+$space-small: 0.5rem;
+$space-medium: 1rem;
+$space-large: 2rem;
+
+// These names keep the existing evidence and information screens compatible.
+$paper: $background;
+$surface: $white;
+$ink: $text;
+$muted: $muted-text;
+$line: $divider;
+$line-strong: $input-border;
+$forest: $primary;
+$forest-dark: $primary;
+$sage: $primary-tint;
+$sage-soft: $primary-tint;
+$red: $safety-red;
+$red-soft: $safety-red-bg;
+$red-line: #e8bcb5;
