@@ -9,6 +9,7 @@ import Speaking from './Speaking.jsx'
 import TranscriptReview from './TranscriptReview.jsx'
 import OnlineGuide from './OnlineGuide.jsx'
 import InPersonGuide from './InPersonGuide.jsx'
+import SpeechToText from './SpeechToText.jsx'
 
 // This route list passes app state to the screen that needs it.
 export default function AppRoutes({ pageState, pageActions }) {
@@ -21,11 +22,12 @@ export default function AppRoutes({ pageState, pageActions }) {
   return (
     <Routes>
       <Route path="/" element={(
-        <Welcome labels={labels} onChooseTopic={pageActions.onChooseTopic} voiceAvailable={pageState.voiceAvailable} onStartSpeaking={() => pageActions.onOpenSpeaking('/')} />
+        <Welcome labels={labels} onChooseTopic={pageActions.onChooseTopic} voiceAvailable={pageState.voiceAvailable} onStartSpeaking={() => { pageActions.onInfoBack(); pageActions.onOpenSpeaking('/') }} />
       )} />
       <Route path="/chat" element={(
         <Chat
           labels={labels}
+          topic={pageState.selectedTopic}
           messages={pageState.messages}
           response={response}
           inputValue={pageState.inputValue}
@@ -45,6 +47,8 @@ export default function AppRoutes({ pageState, pageActions }) {
           transcript={pageState.voiceTranscript}
           isListening={pageState.isListening}
           voiceError={pageState.voiceError}
+          voiceStatus={pageState.voiceStatus}
+          micLevel={pageState.micLevel}
           voiceAvailable={pageState.voiceAvailable}
           showNotice={pageState.showVoiceNotice}
           onBack={pageActions.onSpeakingBack}
@@ -57,6 +61,7 @@ export default function AppRoutes({ pageState, pageActions }) {
       <Route path="/check-voice" element={(
         <TranscriptReview
           labels={labels}
+          language={language}
           transcript={pageState.voiceTranscript}
           onChange={pageActions.onChangeTranscript}
           voiceAvailable={pageState.voiceAvailable}
@@ -95,17 +100,19 @@ export default function AppRoutes({ pageState, pageActions }) {
           draftBody={pageState.draftBody}
           setDraftBody={pageActions.onChangeDraftBody}
           draft={response.draft}
+          showFiling={hasPoliceGuide}
         />
       ) : <Navigate to="/" replace />} />
       <Route path="/info" element={response?.type === 'info' ? (
         <Info labels={labels} message={response.message} onBack={pageActions.onInfoBack} />
       ) : <Navigate to="/" replace />} />
       <Route path="/online-guide" element={hasPoliceGuide ? (
-        <OnlineGuide labels={labels} messages={pageState.messages} />
+        <OnlineGuide labels={labels} messages={pageState.messages} subject={response.draft?.title} />
       ) : <Navigate to="/result" replace />} />
       <Route path="/in-person-guide" element={hasPoliceGuide ? (
         <InPersonGuide labels={labels} />
       ) : <Navigate to="/result" replace />} />
+      <Route path="/speech-to-text" element={<SpeechToText labels={labels} language={language} />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

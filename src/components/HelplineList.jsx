@@ -19,7 +19,7 @@ export default function HelplineList({ ids, labels, language }) {
             let reason = helpline.when_en
             if (language === 'ta') {
               label = helpline.label_ta
-              reason = `TODO-TA ${reason}`
+              reason = helpline.when_ta
             }
             return (
               <article className={styles.row} key={helpline.id}>

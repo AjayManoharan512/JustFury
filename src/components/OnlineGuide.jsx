@@ -4,13 +4,13 @@ import portals from '../data/portals.json'
 import styles from './OnlineGuide.module.scss'
 
 // This guide gives copy-ready text without claiming a portal submission happened.
-export default function OnlineGuide({ labels, messages }) {
+export default function OnlineGuide({ labels, messages, subject }) {
   const [copyStatus, setCopyStatus] = useState('')
   const portal = portals[0]
   const answers = messages.filter((message) => message.role === 'user').map((message) => message.content)
   const dateMatch = answers.join(' ').match(/\b(?:\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}-\d{2}-\d{2})\b/)
   const fields = [
-    { name: labels.guides.subject, value: labels.guides.subjectValue },
+    { name: labels.guides.subject, value: subject || labels.guides.subjectValue },
     { name: labels.guides.date, value: dateMatch?.[0] || '' },
     { name: labels.guides.description, value: answers.join('\n\n') }
   ]
@@ -45,6 +45,10 @@ export default function OnlineGuide({ labels, messages }) {
         </div>
       ))}
       {copyStatus && <p role="status">{copyStatus}</p>}
+      <article className={`${styles.card} ${styles.after}`}>
+        <h2>{labels.result.whatNext}</h2>
+        <ol>{labels.result.nextSteps.map((step) => <li key={step}>{step}</li>)}</ol>
+      </article>
     </section>
   )
 }

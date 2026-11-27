@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { isVoiceSupported, stopListening } from './voice.js'
 import { createCaseActions } from './caseActions.js'
@@ -26,9 +26,12 @@ export default function App() {
   const [voiceTranscript, setVoiceTranscript] = useState('')
   const [isListening, setIsListening] = useState(false)
   const [voiceError, setVoiceError] = useState('')
+  const [voiceStatus, setVoiceStatus] = useState(null)
+  const [micLevel, setMicLevel] = useState(null)
   const [showVoiceNotice, setShowVoiceNotice] = useState(false)
   const [voiceNoticeAccepted, setVoiceNoticeAccepted] = useState(false)
   const [voiceReturnPath, setVoiceReturnPath] = useState('/')
+  const voiceActionsRef = useRef(null)
   const labels = text[language]
 
   useEffect(() => {
@@ -36,7 +39,10 @@ export default function App() {
     document.documentElement.lang = language
   }, [labels, language])
 
-  useEffect(() => () => stopListening(), [])
+  useEffect(() => () => {
+    stopListening()
+    voiceActionsRef.current?.onStopMeter()
+  }, [])
 
   const caseActions = createCaseActions({
     state: { language, selectedTopic, messages, pendingAnswer, labels },
@@ -45,7 +51,7 @@ export default function App() {
       setLanguage,
       setYourName, setDestination, setCheckedEvidence,
       setEvidenceNotes, setCopyMessage, setErrorMessage, setIsLoading,
-      setVoiceTranscript, setIsListening, setVoiceError, setShowVoiceNotice,
+      setVoiceTranscript, setIsListening, setVoiceError, setVoiceStatus, setShowVoiceNotice,
       setVoiceNoticeAccepted, setVoiceReturnPath
     },
     navigate, stopListening
@@ -53,16 +59,22 @@ export default function App() {
   const voiceActions = createVoiceActions({
     state: { language, voiceTranscript, voiceNoticeAccepted, isListening, voiceReturnPath, labels },
     setters: {
-      setVoiceTranscript, setIsListening, setVoiceError, setShowVoiceNotice,
+      setVoiceTranscript, setIsListening, setVoiceError, setVoiceStatus, setMicLevel, setShowVoiceNotice,
       setVoiceNoticeAccepted, setVoiceReturnPath
     },
     navigate,
     onSend: caseActions.onSend
   })
+  voiceActionsRef.current = voiceActions
+  // Keep listening in step with the language switch.
+  useEffect(() => {
+    voiceActions.onLanguageChanged()
+  }, [language])
+
   const pageState = {
     labels, language, selectedTopic, messages, response, draftBody, inputValue, isLoading, errorMessage,
     checkedEvidence, evidenceNotes, yourName, destination, copyMessage,
-    voiceAvailable: isVoiceSupported(), voiceTranscript, isListening, voiceError, showVoiceNotice
+    voiceAvailable: isVoiceSupported(), voiceTranscript, isListening, voiceError, voiceStatus, micLevel, showVoiceNotice
   }
   const pageActions = {
     ...caseActions, ...voiceActions, onChangeLanguage: setLanguage, onChangeInput: setInputValue,

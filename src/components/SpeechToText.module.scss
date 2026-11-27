@@ -1,0 +1,78 @@
+@use '../styles/variables' as *;
+
+.page { width: min(calc(100% - 40px), 1040px); margin: 0 auto; padding: 20px 0 32px; }
+.back { min-height: 48px; display: inline-flex; align-items: center; gap: 8px; color: $primary; font-size: 16px; font-weight: 600; text-decoration: none; }
+.back span { font-size: 28px; line-height: 1; }
+.page h1 { margin: 0; font-size: 28px; line-height: 1.2; }
+.intro { margin: 10px 0 20px; color: $muted-text; }
+
+.layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.controlCard, .textCard { padding: 16px; border: 1.5px solid $card-border; border-radius: 16px; background: $white; }
+.controlCard { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.textCard { display: flex; flex-direction: column; gap: 10px; }
+
+.fieldLabel { width: 100%; font-size: 15px; font-weight: 700; text-align: left; }
+.select { width: 100%; min-height: 48px; padding: 0 12px; border: 1.5px solid $input-border; border-radius: 12px; background: $white; color: $text; font: inherit; }
+.select:disabled { background: $disabled-button-bg; color: $disabled-button-text; }
+.hint { width: 100%; margin: 0; color: $muted-text; font-size: 14px; text-align: left; }
+
+.mic { width: 120px; height: 120px; display: grid; place-items: center; margin-top: 8px; border: 0; border-radius: 50%; background: $primary; color: $white; cursor: pointer; }
+.mic svg { width: 48px; height: 48px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.stopShape { fill: currentColor; stroke: none; }
+.micActive { background: $emergency-red; animation: micPulse 1.4s ease-out infinite; }
+.micLabel { margin: 0; font-size: 17px; font-weight: 700; }
+
+.waveform { height: 40px; display: flex; align-items: center; gap: 5px; }
+.waveform span { width: 4px; border-radius: 4px; background: $card-border; transform-origin: center; transition: transform 100ms linear; }
+.quiet { width: 100%; margin: 0; padding: 10px 12px; border-radius: 12px; background: $warning-bg; font-size: 14px; }
+.waveformActive span { background: $primary; animation: wave 0.9s ease-in-out infinite; }
+
+.status { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: $primary; font-weight: 700; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: $card-border; }
+.dotLive { background: $emergency-red; animation: blink 1s steps(2, start) infinite; }
+
+.secondary { width: 100%; min-height: 48px; border: 2px solid $primary; border-radius: 14px; background: $white; color: $primary; font-size: 16px; font-weight: 700; cursor: pointer; }
+.secondary:disabled, .actions button:disabled { border-color: $disabled-button-bg; background: $disabled-button-bg; color: $disabled-button-text; cursor: default; }
+.permission { margin: 0; color: $muted-text; font-size: 14px; }
+
+.textarea { width: 100%; min-height: 160px; padding: 14px; border: 1.5px solid $input-border; border-radius: 12px; background: $white; color: $text; font: inherit; line-height: 1.6; resize: vertical; }
+.preview { min-height: 96px; max-height: 240px; overflow-y: auto; margin: 0; padding: 14px; border-radius: 12px; background: $primary-tint; font-size: 18px; line-height: 1.6; white-space: pre-wrap; }
+.preview span { color: $primary; font-weight: 600; }
+.preview em { color: $muted-text; font-size: 16px; }
+.textCard h2 { margin: 0; }
+.mic:disabled { opacity: 0.55; cursor: default; }
+.counts { margin: 0; color: $muted-text; font-size: 14px; }
+.actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.actions button { min-height: 48px; padding: 0 16px; border: 2px solid $primary; border-radius: 14px; background: $white; color: $primary; font-size: 16px; font-weight: 700; cursor: pointer; }
+.actions button:first-child:not(:disabled) { background: $primary; color: $white; }
+.notice { margin: 0; color: $primary; font-weight: 600; }
+.error { margin: 0; padding: 12px 14px; border-radius: 12px; background: $safety-red-bg; color: $text; }
+.compatibility { margin: 20px 0 0; color: $muted-text; font-size: 14px; }
+
+@keyframes micPulse {
+  0% { box-shadow: 0 0 0 0 rgb(179 38 30 / 45%); }
+  100% { box-shadow: 0 0 0 22px rgb(179 38 30 / 0%); }
+}
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+@keyframes blink {
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .micActive, .waveformActive span, .dotLive { animation: none; }
+}
+
+@media (min-width: 600px) {
+  .actions { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .page { padding-top: 32px; }
+  .page h1 { font-size: 40px; }
+  .layout { grid-template-columns: 320px minmax(0, 1fr); align-items: start; gap: 20px; }
+  .controlCard, .textCard { padding: 20px; }
+  .textarea { min-height: 220px; }
+}

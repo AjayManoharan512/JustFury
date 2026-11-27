@@ -1,4 +1,5 @@
 import { getMockResponse } from './mockData.js'
+import { tidyText } from './tidyText.js'
 
 const responseTypes = ['question', 'result', 'draft', 'info', 'safety']
 const questionInputs = ['text', 'single_choice', 'yes_no']
@@ -60,4 +61,22 @@ async function useMockOrShowError(messages, language, topic) {
   if (!import.meta.env.DEV) throw new Error('Service unavailable. Please try again.')
   await new Promise((resolve) => window.setTimeout(resolve, 350))
   return getMockResponse(messages, language, topic)
+}
+
+// Suggest a corrected version of spoken text. A connected backend can rewrite it
+// with an AI model at POST /api/correct ({ text, language } -> { text }); without
+// one, the free in-browser tidy-up is used. source says which one answered.
+export async function correctTranscript(text, language) {
+  try {
+    const response = await fetch('/api/correct', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, language })
+    })
+    const data = response.ok ? await response.json().catch(() => null) : null
+    if (data && typeof data.text === 'string' && data.text.trim()) return { text: data.text.trim(), source: 'ai' }
+  } catch {
+    // No backend is reachable; fall through to the basic tidy-up.
+  }
+  return { text: tidyText(text), source: 'basic' }
 }

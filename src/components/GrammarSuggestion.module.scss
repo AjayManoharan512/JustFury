@@ -1,0 +1,13 @@
+@use '../styles/variables' as *;
+
+.wrapper { display: grid; gap: 10px; }
+.check { min-height: 48px; padding: 0 16px; border: 2px solid $primary; border-radius: 14px; background: $white; color: $primary; font-size: 16px; font-weight: 700; cursor: pointer; }
+.check:disabled { border-color: $disabled-button-bg; background: $disabled-button-bg; color: $disabled-button-text; cursor: default; }
+.card { padding: 14px; border: 1.5px solid $card-border; border-radius: 14px; background: $primary-tint; }
+.card h2 { margin: 0 0 8px; font-size: 16px; }
+.suggested { margin: 0 0 8px; line-height: 1.6; white-space: pre-wrap; }
+.note { margin: 0; color: $muted-text; font-size: 14px; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.use, .keep { min-height: 48px; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer; }
+.use { border: 0; background: $primary; color: $white; }
+.keep { border: 2px solid $primary; background: $white; color: $primary; }

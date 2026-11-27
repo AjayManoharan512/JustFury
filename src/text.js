@@ -1,18 +1,19 @@
 import { englishText } from './textEnglish.js'
+import { tamilText } from './textTamil.js'
 
-// Tamil text is marked for a native speaker to review later.
-function addTamilTodoPrefix(value) {
-  if (typeof value === 'string') return `TODO-TA ${value}`
-  if (Array.isArray(value)) return value.map(addTamilTodoPrefix)
+// Use the Tamil wording where it exists and fall back to English for any missing key.
+function withFallback(fallback, value) {
+  if (value === undefined) return fallback
+  if (typeof fallback !== 'object' || Array.isArray(fallback)) return value
 
-  const tamilValue = {}
-  for (const [key, child] of Object.entries(value)) {
-    tamilValue[key] = addTamilTodoPrefix(child)
+  const merged = {}
+  for (const [key, child] of Object.entries(fallback)) {
+    merged[key] = withFallback(child, value[key])
   }
-  return tamilValue
+  return merged
 }
 
 export const text = {
   en: englishText,
-  ta: addTamilTodoPrefix(englishText)
+  ta: withFallback(englishText, tamilText)
 }

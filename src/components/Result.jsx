@@ -51,7 +51,21 @@ export default function Result({ labels, response, language }) {
           <Link className={styles.textLink} to="/evidence">{labels.result.evidenceLink}</Link>
         )}
       </section>
+      <Link className={styles.prepare} to="/draft">{prepareLabel}</Link>
       <FilingOptions labels={labels} caseKind={response.case_kind} isPoliceComplaint={isPoliceComplaint} />
+      <section className={styles.card}>
+        <h2>{labels.result.whatNext}</h2>
+        <ol className={styles.actionList}>{nextSteps.map((step) => <li key={step}>{step}</li>)}</ol>
+      </section>
+      {response.needs_lawyer && (
+        <aside className={styles.lawyer}>
+          <strong>{labels.result.lawyerTitle}</strong>
+          <p>{response.needs_lawyer_reason || labels.result.lawyer}</p>
+          {legalAidHelpline && (
+            <p>{labels.result.lawyerAid} <a href={`tel:${legalAidHelpline.number}`}>{legalAidHelpline.number}</a></p>
+          )}
+        </aside>
+      )}
       <section className={styles.whySection}>
         <button className={styles.whyButton} type="button" aria-expanded={isWhyOpen} aria-controls="why-applies-details" onClick={() => setIsWhyOpen(!isWhyOpen)}>
           {labels.result.why}<span aria-hidden="true">{isWhyOpen ? '−' : '+'}</span>
@@ -67,20 +81,6 @@ export default function Result({ labels, response, language }) {
           ))}
         </div>
       </section>
-      {response.needs_lawyer && (
-        <aside className={styles.lawyer}>
-          <strong>{labels.result.lawyerTitle}</strong>
-          <p>{response.needs_lawyer_reason || labels.result.lawyer}</p>
-          {legalAidHelpline && (
-            <p>{labels.result.lawyerAid} <a href={`tel:${legalAidHelpline.number}`}>{legalAidHelpline.number}</a></p>
-          )}
-        </aside>
-      )}
-      <section className={styles.card}>
-        <h2>{labels.result.whatNext}</h2>
-        <ol className={styles.actionList}>{nextSteps.map((step) => <li key={step}>{step}</li>)}</ol>
-      </section>
-      <Link className={styles.prepare} to="/draft">{prepareLabel}</Link>
       <p className={styles.disclaimer}>{labels.common.disclaimer}</p>
     </section>
   )

@@ -3,8 +3,9 @@
     "id": "112",
     "number": "112",
     "label_en": "Integrated emergency number",
-    "label_ta": "TODO-TA Integrated emergency number",
+    "label_ta": "ஒருங்கிணைந்த அவசர உதவி எண்",
     "when_en": "For urgent police, fire or ambulance help.",
+    "when_ta": "அவசரக் காவல், தீயணைப்பு அல்லது ஆம்புலன்ஸ் உதவிக்கு.",
     "source_url": "https://india.gov.in/directory/helpline",
     "last_verified": "2026-11-26"
   },
@@ -12,8 +13,9 @@
     "id": "181",
     "number": "181",
     "label_en": "Women helpline",
-    "label_ta": "TODO-TA Women helpline",
+    "label_ta": "பெண்கள் உதவி எண்",
     "when_en": "For women seeking help or support.",
+    "when_ta": "உதவி அல்லது ஆதரவு தேடும் பெண்களுக்கு.",
     "source_url": "https://www.ncw.gov.in/other-useful-helplines",
     "last_verified": "2026-11-26"
   },
@@ -21,8 +23,9 @@
     "id": "1098",
     "number": "1098",
     "label_en": "Childline",
-    "label_ta": "TODO-TA Childline",
+    "label_ta": "குழந்தைகள் உதவி எண் (சைல்டுலைன்)",
     "when_en": "For a child who needs help or protection.",
+    "when_ta": "உதவி அல்லது பாதுகாப்பு தேவைப்படும் குழந்தைக்கு.",
     "source_url": "https://www.ncw.gov.in/other-useful-helplines",
     "last_verified": "2026-11-26"
   },
@@ -30,8 +33,9 @@
     "id": "1930",
     "number": "1930",
     "label_en": "Cyber Crime Helpline",
-    "label_ta": "TODO-TA Cyber Crime Helpline",
+    "label_ta": "இணையக் குற்ற உதவி எண்",
     "when_en": "For reporting cyber crime.",
+    "when_ta": "இணையக் குற்றத்தைப் புகார் செய்ய.",
     "source_url": "https://www.ncw.gov.in/other-useful-helplines",
     "last_verified": "2026-11-26"
   },
@@ -39,9 +43,20 @@
     "id": "15100",
     "number": "15100",
     "label_en": "Free legal aid helpline",
-    "label_ta": "TODO-TA Free legal aid helpline",
+    "label_ta": "இலவச சட்ட உதவி எண்",
     "when_en": "For information about free legal aid and advice.",
+    "when_ta": "இலவச சட்ட உதவி மற்றும் ஆலோசனை பற்றிய தகவலுக்கு.",
     "source_url": "https://nalsa.gov.in/promoting-inclusive-legal-system/",
     "last_verified": "2026-11-26"
+  },
+  {
+    "id": "1915",
+    "number": "1915",
+    "label_en": "National Consumer Helpline",
+    "label_ta": "தேசிய நுகர்வோர் உதவி எண்",
+    "when_en": "For complaints about products, services and refunds.",
+    "when_ta": "பொருட்கள், சேவைகள், பணத்தைத் திரும்பப் பெறுதல் பற்றிய புகார்களுக்கு.",
+    "source_url": "https://consumerhelpline.gov.in/",
+    "last_verified": "2026-11-27"
   }
 ]

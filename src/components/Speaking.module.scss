@@ -15,7 +15,8 @@
 .micListening { animation: micPulse 1.4s ease-in-out infinite; }
 .micHint { margin: -8px 0 0; color: $muted-text; font-size: 14px; text-align: center; }
 .waveform { height: 40px; display: flex; align-items: center; gap: 5px; }
-.waveform span { width: 4px; border-radius: 4px; background: $primary; }
+.waveform span { width: 4px; border-radius: 4px; background: $primary; transition: transform 100ms linear; }
+.quiet { width: 100%; margin: 0; padding: 10px 12px; border-radius: 12px; background: $warning-bg; font-size: 15px; text-align: center; }
 .status { margin: 0; color: $primary; font-size: 18px; font-weight: 700; }
 .error { width: 100%; margin: 0; color: $text; font-size: 15px; text-align: center; }
 .transcriptCard { width: 100%; min-height: 112px; padding: 16px; border: 1.5px solid $card-border; border-radius: 16px; background: $white; }
@@ -49,3 +50,4 @@
   .privacy, .error, .micHint { font-size: 15px; }
   .actions { grid-template-columns: 1fr 1fr; }
 }
+.micCircle:disabled, .done:disabled { opacity: 0.55; cursor: default; }

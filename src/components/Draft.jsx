@@ -1,26 +1,35 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { downloadDraftPdf } from '../pdf.js'
+import FilingOptions from './FilingOptions.jsx'
 import styles from './Draft.module.scss'
 
 // This screen lets people edit and export the draft returned by the API.
-export default function Draft({ labels, yourName, setYourName, destination, setDestination, copyMessage, setCopyMessage, draftBody, setDraftBody, draft }) {
+export default function Draft({ labels, yourName, setYourName, destination, setDestination, copyMessage, setCopyMessage, draftBody, setDraftBody, draft, showFiling }) {
   const [downloadError, setDownloadError] = useState('')
-  const isDeposit = draft?.title?.toLowerCase().includes('deposit')
-  const placeToken = isDeposit ? '[Landlord or Property Manager]' : '[Police Station]'
+  // The draft names who it is addressed to with one of these placeholders.
+  let place = { token: '[Police Station]', label: labels.draft.stationLabel, placeholder: labels.draft.stationPlaceholder, preview: labels.draft.stationPreview }
+  if (draft?.body?.includes('[Landlord or Property Manager]')) {
+    place = { token: '[Landlord or Property Manager]', label: labels.draft.landlordLabel, placeholder: labels.draft.landlordPlaceholder, preview: labels.draft.landlordPreview }
+  } else if (draft?.body?.includes('[Recipient]')) {
+    place = { token: '[Recipient]', label: labels.draft.recipientLabel, placeholder: labels.draft.recipientPlaceholder, preview: labels.draft.recipientPreview }
+  }
+  const placeToken = place.token
   const missingCount = Number(!yourName.trim()) + Number(!destination.trim())
 
   // Replace only the two form fields so the rest of the draft stays editable.
   function getFilledBody() {
     return draftBody.split('[Your name]').join(yourName.trim() || labels.draft.namePreview)
-      .split(placeToken).join(destination.trim() || (isDeposit ? labels.draft.landlordPreview : labels.draft.stationPreview))
+      .split(placeToken).join(destination.trim() || place.preview)
+      .split('[Date]').join(new Date().toLocaleDateString('en-IN'))
   }
 
   function renderPreview() {
-    const parts = draftBody.split(/(\[your name\]|\[Police Station\]|\[Landlord or Property Manager\])/gi)
+    const parts = draftBody.split(/(\[your name\]|\[Police Station\]|\[Landlord or Property Manager\]|\[Recipient\])/gi)
     return parts.map((part, index) => {
       const lowerPart = part.toLowerCase()
       if (lowerPart === '[your name]') return yourName.trim() || <mark key={index}>{labels.draft.namePreview}</mark>
-      if (part.toLowerCase() === placeToken.toLowerCase()) return destination.trim() || <mark key={index}>{isDeposit ? labels.draft.landlordPreview : labels.draft.stationPreview}</mark>
+      if (part.toLowerCase() === placeToken.toLowerCase()) return destination.trim() || <mark key={index}>{place.preview}</mark>
       return part
     })
   }
@@ -37,19 +46,14 @@ export default function Draft({ labels, yourName, setYourName, destination, setD
   async function handleDownloadClick() {
     if (missingCount > 0 && !window.confirm(labels.draft.confirmDownload)) return
     try {
-      const { jsPDF } = await import('jspdf')
-      const pdf = new jsPDF()
-      pdf.setFont('helvetica')
-      pdf.setFontSize(11)
-      const lines = pdf.splitTextToSize(`${draft.title}\n\n${getFilledBody()}\n\n${labels.common.disclaimer}`, 180)
-      for (let start = 0; start < lines.length; start += 42) {
-        if (start > 0) pdf.addPage()
-        pdf.text(lines.slice(start, start + 42), 15, 22)
-        pdf.setFontSize(9)
-        pdf.text(`${labels.common.brand} · ${labels.common.tagline}`, 15, 286)
-        pdf.setFontSize(11)
-      }
-      pdf.save('justfury-draft.pdf')
+      await downloadDraftPdf(
+        `${draft.title}
+
+${getFilledBody()}
+
+${labels.common.disclaimer}`,
+        `${labels.common.brand} · ${labels.common.tagline}`
+      )
       setDownloadError('')
     } catch {
       setDownloadError(labels.draft.downloadError)
@@ -69,8 +73,8 @@ export default function Draft({ labels, yourName, setYourName, destination, setD
         <div className={styles.fields}>
           <label htmlFor="your-name">{labels.draft.nameLabel}</label>
           <input id="your-name" value={yourName} placeholder={labels.draft.namePlaceholder} onChange={(event) => setYourName(event.target.value)} />
-          <label htmlFor="destination">{isDeposit ? labels.draft.landlordLabel : labels.draft.stationLabel}</label>
-          <input id="destination" value={destination} placeholder={isDeposit ? labels.draft.landlordPlaceholder : labels.draft.stationPlaceholder} onChange={(event) => setDestination(event.target.value)} />
+          <label htmlFor="destination">{place.label}</label>
+          <input id="destination" value={destination} placeholder={place.placeholder} onChange={(event) => setDestination(event.target.value)} />
           <label htmlFor="draft-body">{labels.draft.bodyLabel}</label>
           <textarea id="draft-body" rows={12} value={draftBody} onChange={(event) => setDraftBody(event.target.value)} />
         </div>
@@ -90,6 +94,11 @@ export default function Draft({ labels, yourName, setYourName, destination, setD
           <p className={styles.lawyerNote}>{labels.draft.lawyerNote}</p>
         </div>
       </div>
+      {showFiling && (
+        <div className={styles.filing}>
+          <FilingOptions labels={labels} caseKind="criminal" isPoliceComplaint />
+        </div>
+      )}
     </section>
   )
 }

@@ -19,6 +19,7 @@ export function createCaseActions({ state, setters, navigate, stopListening }) {
     setters.setVoiceTranscript('')
     setters.setIsListening(false)
     setters.setVoiceError('')
+    setters.setVoiceStatus(null)
     setters.setShowVoiceNotice(false)
   }
 

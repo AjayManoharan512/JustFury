@@ -3,12 +3,12 @@ import VoiceInput from './VoiceInput.jsx'
 import styles from './Chat.module.scss'
 
 // This screen collects one answer at a time and keeps earlier answers in memory.
-export default function Chat({ labels, messages, response, inputValue, setInputValue, isLoading, errorMessage, onSend, onRetry, voiceAvailable, onStartSpeaking }) {
+export default function Chat({ labels, topic, messages, response, inputValue, setInputValue, isLoading, errorMessage, onSend, onRetry, voiceAvailable, onStartSpeaking }) {
   const userMessages = messages.filter((message) => message.role === 'user')
   const step = Math.min(userMessages.length + 1, 4)
   const isFirstStep = userMessages.length === 0
   const question = response?.next_question
-  const suggestions = [labels.chat.suggestionOne, labels.chat.suggestionTwo, labels.chat.suggestionThree]
+  const suggestions = labels.chat.suggestions[topic] || labels.chat.suggestions.other
   const hasCompletedIntake = response && ['result', 'safety', 'draft'].includes(response.type)
   const showTextInput = !question || question.input === 'text'
 

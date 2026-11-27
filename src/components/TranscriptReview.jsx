@@ -1,9 +1,10 @@
 import VoiceInput from './VoiceInput.jsx'
+import GrammarSuggestion from './GrammarSuggestion.jsx'
 import styles from './TranscriptReview.module.scss'
 
 // This screen lets the person correct a transcript before sending it.
 export default function TranscriptReview({
-  labels, transcript, onChange, voiceAvailable, isLoading, onSpeakAgain, onContinue, onBack
+  labels, language, transcript, onChange, voiceAvailable, isLoading, onSpeakAgain, onContinue, onBack
 }) {
   function handleSubmit(event) {
     event.preventDefault()
@@ -20,6 +21,7 @@ export default function TranscriptReview({
       <form className={styles.form} onSubmit={handleSubmit}>
         <label htmlFor="voice-transcript">{labels.voice.checkTitle}</label>
         <textarea id="voice-transcript" value={transcript} onChange={(event) => onChange(event.target.value)} rows={8} maxLength={5000} />
+        <GrammarSuggestion labels={labels} text={transcript} language={language} onAccept={onChange} />
         <VoiceInput
           isAvailable={voiceAvailable}
           label={labels.voice.speakAgain}
